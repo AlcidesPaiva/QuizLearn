@@ -1,0 +1,745 @@
+
+/* =====================================
+   1. CONFIGURAÇÕES GERAIS
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    background:radial-gradient(circle at 50% 65%,#183b58 0%,#0c1b2c 45%,#090d18 100%);
+    color: #94a3b8;
+    font-family: Arial, sans-serif;
+}
+
+
+/* =====================================
+   2. ANIMAÇÃO PRINCIPAL
+===================================== */
+
+main {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 30px 15px;
+    opacity: 0;
+    animation: suavidade 1s ease forwards;
+}
+
+@keyframes suavidade {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =====================================
+   3. BLOCO PRINCIPAL DO JOGO
+===================================== */
+
+.layout-jogo {
+    width: 100%;
+    max-width: 900px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 24px;
+}
+
+.blocoDoGame {
+    width: 100%;
+    
+    max-width: 550px;
+    flex: 1 1 750px;
+    min-height: 380px;
+
+    margin: 15px auto;
+    padding: 20px;
+
+    background-color: rgba(255, 255, 255, 0.04);
+
+    border: 1px solid #2389c9;
+    border-radius: 18px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =====================================
+   4. CABEÇALHO E IDENTIDADE VISUAL
+===================================== */
+
+.top-line {
+    width: 100%;
+    margin: 0 auto;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: 20px;
+
+    padding: 5px 10px 15px;
+
+    border-bottom: 1px solid rgba(35, 137, 201, 0.25);
+}
+
+.quantico {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background-color: #132b45;
+
+    box-shadow: 0 0 12px 3px #2389c9;
+
+    animation: pop 3s linear infinite;
+}
+
+.quantico img {
+    width: 85%;
+    height: 85%;
+     
+}
+
+@keyframes pop {
+    from {
+        transform: rotate(0deg);
+    }
+
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+
+/* NOME QUIZLEARN */
+
+.titulo {
+    display: flex;
+    align-items: center;
+}
+
+.titulo h1 {
+    font-size: 25px;
+    color: #94a3b8;
+    letter-spacing: 1px;
+}
+
+.titulo .letra-destaque {
+    color: #2389c9;
+}
+
+.top-line > div:last-child {
+    margin-left: auto;
+}
+
+.btn-sair{
+    color: #fff;
+    background: red;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 25px;
+    transition: all 0.5s ;
+    cursor: pointer;
+}
+
+.btn-sair:hover{
+    box-shadow: -4px 4px #fff;
+}
+
+
+/* =====================================
+   5. CABEÇALHO DA PERGUNTA
+===================================== */
+
+.cabecalho-pergunta {
+    width: 100%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 20px;
+}
+
+
+/* PERGUNTA */
+
+.pergunta {
+    flex: 1;
+    min-width: 0;
+
+    background-color: rgba(255, 255, 255, 0.08);
+
+    backdrop-filter: blur(25px);
+
+    border-radius: 8px;
+
+    box-shadow: -4px 5px #2389c9;
+
+    padding: 20px;
+
+    margin: 0;
+
+    text-align: left;
+}
+
+.pergunta h2 {
+    color: #fff;
+    font-size: 18px;
+    font-weight: 500;
+    line-height: 1.6;
+}
+
+
+/* =====================================
+   6. PONTUAÇÃO
+===================================== */
+
+.pontuacao {
+    min-width: 110px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 12px;
+
+    background-color: #132b45;
+
+    border: 1px solid #2389c9;
+    border-radius: 10px;
+}
+
+.pontuacao h3 {
+    color: #94a3b8;
+    font-size: 14px;
+    white-space: nowrap;
+}
+
+#tempo{
+    background-color: #0b3f5f;
+    border: 1px solid #1c99e7;
+    border-radius: 5px;
+    padding: 10px 20px;
+}
+
+#pontos {
+    display: inline-block;
+    color: #2389c9;
+    font-size: 20px;
+    margin-left: 5px;
+}
+ 
+meter{
+    width: 100%;
+    height: 1rem;
+}
+
+/* =====================================
+   7. ÁREA DAS RESPOSTAS
+===================================== */
+
+.btns {
+    width: 100%;
+
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 10px;
+
+    padding: 15px;
+
+    background-color: rgba(255, 255, 255, 0.05);
+
+    backdrop-filter: blur(25px);
+
+    background-image: url("imagens/quantico.png");
+
+    background-size: 180px;
+    background-repeat: no-repeat;
+    background-position: center;
+
+    border: 1px solid rgba(255, 255, 255, 0.1);
+
+    border-radius: 12px;
+}
+
+
+/* =====================================
+   8. BOTÕES DE RESPOSTA
+===================================== */
+
+.botoes {
+    width: 100%;
+    min-height: 48px;
+
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 10px 15px;
+
+    background-color: rgba(11, 24, 43, 0.95);
+
+    color: #94a3b8;
+
+    border: 1px solid rgba(35, 137, 201, 0.45);
+
+    border-radius: 10px;
+
+    cursor: pointer; 
+
+    text-align: left;
+    font-size: 14px;
+
+    transition: all 0.3s ease;
+    animation: btn 2s ease forwards;
+}
+
+@keyframes btn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.botoes:hover {
+    background-color: #01204e;
+
+    color: #fff;
+
+    border-color: #2389c9;
+
+    transform: translateX(5px);
+    transition: smooth;
+
+    box-shadow: 0 0 10px rgba(35, 137, 201, 0.3);
+}
+
+.botoes:disabled {
+    cursor: default;
+}
+
+.botoes:disabled:not(.correta):not(.incorreta) {
+    background-color: #3f4856;
+    color: #d1d5db;
+    border-color: #737d8c;
+    opacity: 1;
+    transform: none;
+    box-shadow: none;
+}
+
+.botoes:disabled:not(.correta):not(.incorreta):hover {
+    background-color: #3f4856;
+    color: #d1d5db;
+    border-color: #737d8c;
+    transform: none;
+    box-shadow: none;
+}
+
+.botoes.correta,
+.botoes.correta:hover {
+    background-color: #14532d;
+    color: #fff;
+    border-color: #4ade80;
+    transform: none;
+    box-shadow: none;
+}
+
+.botoes.incorreta,
+.botoes.incorreta:hover {
+    background-color: #7f1d1d;
+    color: #fff;
+    border-color: #f87171;
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* =====================================
+   9. LETRAS DAS ALTERNATIVAS
+===================================== */
+
+.letras {
+    width: 30px;
+    height: 30px;
+    min-width: 30px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 1px solid #2389c9;
+
+    border-radius: 50%;
+
+    padding: 0;
+
+    background-color: #0b182b;
+
+    color: #2389c9;
+
+    font-size: 13px;
+    font-weight: bold;
+
+    transition: all 0.3s ease;
+}
+
+.botoes:hover .letras {
+    background-color: #2389c9;
+    color: #fff;
+}
+
+.botoes:disabled:not(.correta):not(.incorreta) .letras,
+.botoes:disabled:not(.correta):not(.incorreta):hover .letras {
+    background-color: #4b5563;
+    color: #e5e7eb;
+    border-color: #9ca3af;
+}
+
+
+/* =====================================
+   10. RESULTADO DA RESPOSTA
+===================================== */
+
+.resultado {
+    width: 300px;
+    min-width: 260px;
+    min-height: 200px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 14px;
+    padding: 24px;
+    background-color: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(35, 137, 201, 0.5);
+    border-radius: 18px;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.25);
+}
+
+.resultado h2 {
+    color: #fff;
+    font-size: 20px;
+}
+
+.resultado p {
+    line-height: 1.5;
+}
+
+.resultado #justificativa {
+    color: #2389c9;
+}
+
+.painel-desempenho {
+    position: fixed;
+    z-index: 1000;
+    top: 50%;
+    left: 50%;
+    width: min(430px, calc(100% - 32px));
+    display: grid;
+    gap: 14px;
+    padding: 28px;
+    transform: translate(-50%, -50%);
+    background: #0d1b2d;
+    border: 1px solid #2389c9;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.55);
+}
+
+.painel-desempenho[hidden],
+#feedback-resposta[hidden] {
+    display: none;
+}
+
+.painel-desempenho strong {
+    color: #60a5fa;
+}
+
+.acoes-desempenho {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+
+.acoes-desempenho button {
+    padding: 10px 18px;
+    border: 1px solid #2389c9;
+    border-radius: 8px;
+    background: #1b6897;
+    color: #fff;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.acoes-desempenho button:hover {
+    background: #1c99e7;
+}
+
+#resposta {
+    color: #2389c9;
+    font-size: 16px;
+    text-align: center;
+    
+}
+
+.estado-correto {
+    color: #4ade80 !important;
+    font-weight: bold;
+}
+
+.estado-incorreto {
+    color: #f87171 !important;
+    font-weight: bold;
+}
+
+body.jogo-cancelado {
+    filter: grayscale(1);
+}
+
+.mensagem-cancelamento {
+    position: fixed;
+    z-index: 1200;
+    top: 50%;
+    left: 50%;
+    padding: 18px 28px;
+    transform: translate(-50%, -50%);
+    border: 2px solid #fff;
+    border-radius: 12px;
+    background: #333;
+    color: #fff;
+    font-size: 1.25rem;
+    font-weight: bold;
+}
+
+.mensagem-cancelamento[hidden] {
+    display: none;
+}
+
+.btn-proxima-pergunta{
+    padding: 8px 30px;
+    background-color: #1b6897;
+    color: #090d18;
+    border: #01204e 1px solid;
+    border-radius: 5px;
+    font-weight: bold;
+    transition: all 0.5s;
+    cursor: pointer;
+}
+
+.btn-proxima-pergunta:disabled {
+    cursor: not-allowed;
+    opacity: 0.55;
+}
+
+.blocoDoGame > div:last-child {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.btn-proxima-pergunta:hover{
+    background-color: #1c99e7;
+    border: #01204e 1px solid;
+} 
+
+
+/* =====================================
+   11. RESPONSIVIDADE - TABLETS
+===================================== */
+
+@media screen and (max-width: 768px) {
+
+    main {
+        padding: 20px 15px;
+    }
+
+    .layout-jogo {
+        flex-direction: column;
+    }
+
+    .blocoDoGame {
+        width: 98%;
+        margin: 15px auto;
+    }
+
+    .resultado {
+        width: 98%;
+        min-width: 0;
+        margin: 0 auto 15px;
+    }
+
+    .pergunta h2 {
+        font-size: 16px;
+    }
+
+}
+
+@media screen and (max-width: 1050px) {
+
+    .layout-jogo {
+        flex-direction: column;
+    }
+
+    .blocoDoGame {
+        flex: 0 1 auto;
+    }
+
+    .resultado {
+        width: 100%;
+        max-width: 750px;
+        min-width: 0;
+    }
+
+}
+
+
+/* =====================================
+   12. RESPONSIVIDADE - TELEMÓVEIS
+===================================== */
+
+@media screen and (max-width: 550px) {
+
+    main {
+        padding: 12px;
+        display: block;
+    }
+
+    .layout-jogo {
+        display: flex;
+    }
+
+    .blocoDoGame {
+        padding: 15px;
+        gap: 18px;
+        width: 98%;
+        margin: 15px auto;
+    }
+
+    .top-line {
+        gap: 15px;
+    }
+
+    .quantico {
+        width: 50px;
+        height: 50px;
+        min-width: 50px;
+    }
+
+    .titulo h1 {
+        font-size: 20px;
+    }
+
+    .cabecalho-pergunta {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .pergunta {
+        width: 100%;
+        padding: 15px;
+    }
+
+    .pontuacao {
+        align-self: flex-end;
+        min-width: 100px;
+        width: 100%;
+        height: 40px;
+        justify-content: space-between;
+    }
+
+    #tempo{
+        height: 30px;
+    }
+
+    .btns {
+        padding: 10px;
+        gap: 8px;
+        background-size: 130px;
+    }
+
+    .botoes {
+        padding: 10px;
+        font-size: 13px;
+        gap: 10px;
+    }
+
+}
+
+
+/* =====================================
+   13. ECRÃS PEQUENOS
+===================================== */
+
+@media screen and (max-width: 350px) {
+
+    .titulo h1 {
+        font-size: 17px;
+    }
+
+    .quantico {
+        width: 43px;
+        height: 43px;
+        min-width: 43px;
+    }
+
+    .pergunta h2 {
+        font-size: 14px;
+    }
+
+    .botoes {
+        font-size: 12px;
+    }
+
+}
+
+
+/* =====================================
+   14. ACESSIBILIDADE
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}

@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="QuizLearn - aprende tecnologia através de desafios interativos.">
+    <title>QuizLearn | Aprende. Pratica. Evolui.</title>
+
+    <!-- Font Awesome fornece os ícones; o texto dos botões continua visível se o CDN estiver indisponível. -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header class="cabecalho" id="inicio">
+        <a class="logotipo" href="#inicio" aria-label="Voltar ao início">
+            <img src="imagens/quantico.png" alt="" class="logotipo-imagem">
+            <span class="logotipo-texto">Quiz<span>Learn</span></span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-label="Abrir navegação" aria-expanded="false" aria-controls="navegacao">
+            <i class="fa-solid fa-bars" aria-hidden="true"></i>
+        </button>
+
+        <button class="config-toggle" type="button" aria-label="Mostrar painel lateral" aria-expanded="false" aria-controls="painel-lateral">
+            <i class="fa-solid fa-gear" aria-hidden="true"></i>
+        </button>
+
+        <nav class="navegacao" id="navegacao" aria-label="Navegação principal">
+            <a class="link-nav ativo" href="#inicio"><i class="fa-solid fa-house" aria-hidden="true"></i><span>Início</span></a>
+            <a class="link-nav" href="#jogar"><i class="fa-solid fa-gamepad" aria-hidden="true"></i><span>Jogar</span></a>
+            <a class="link-nav" href="#sobre"><i class="fa-solid fa-circle-info" aria-hidden="true"></i><span>Sobre</span></a>
+            <a class="link-nav" href="#como-funciona"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>Como funciona</span></a>
+            <a class="link-nav" href="#contactos"><i class="fa-solid fa-phone" aria-hidden="true"></i><span>Contactos</span></a>
+        </nav>
+    </header>
+
+    <!--PAINEL LATERAL-->
+    <aside class="painel-lateral" id="painel-lateral" aria-label="Painel de acesso rápido">
+        <div class="painel-lateral-conteudo">
+            <p class="etiqueta">Painel rápido</p>
+
+            <button class="botao-tema" type="button" aria-label="Ativar modo claro">
+                <i class="fa-solid fa-moon" aria-hidden="true"></i>
+                <span>Modo escuro</span>
+            </button>
+
+            <section class="bloco-lateral" aria-labelledby="titulo-ranking">
+                <h2 id="titulo-ranking"><i class="fa-solid fa-trophy" aria-hidden="true"></i> Ranking</h2>
+                <p>Os melhores desta temporada</p>
+                <ol class="lista-ranking"></ol>
+            </section>
+
+            <section class="bloco-lateral" aria-labelledby="titulo-sobre-jogo">
+                <h2 id="titulo-sobre-jogo"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Sobre o jogo</h2>
+                <p>Desafia conhecimentos de tecnologia, aprende com cada resposta e acompanha a tua evolução.</p>
+            </section>
+        </div>
+    </aside>
+
+    <main class="conteudo-principal">
+        <section class="secao secao-heroi" aria-labelledby="titulo-principal">
+            <div class="hero-conteudo">
+                <p class="eyebrow">Aprende tecnologia de forma divertida</p>
+                <h1 id="titulo-principal">Aprende brincando.<br><span>Joga aprendendo.</span></h1>
+                <p class="texto-intro">Desafia os teus conhecimentos, supera os níveis e descobre o teu potencial através de perguntas rápidas e educativas.</p>
+                <div class="acoes-hero">
+                    <a class="botao-principal" href="#jogar"><i class="fa-solid fa-play" aria-hidden="true"></i> Começar agora</a>
+                    <a class="botao-secundario" href="#como-funciona">Ver como funciona</a>
+                </div>
+            </div>
+
+            <div class="imagem-logo" aria-hidden="true">
+                <img src="imagens/quantico.png" alt="">
+            </div>
+        </section>
+
+        <section class="secao" id="jogar" aria-labelledby="titulo-categorias">
+            <div class="cabecalho-secao">
+                <p class="eyebrow">Escolhe o teu desafio</p>
+                <h2 id="titulo-categorias">Categorias disponíveis</h2>
+                <p>Seleciona uma área e começa a testar os teus conhecimentos.</p>
+            </div>
+
+            <div class="grade-cards">
+                <article class="card">
+                    <div class="icone-card verde"><i class="fa-solid fa-microchip" aria-hidden="true"></i></div>
+                    <h3>Hardware</h3>
+                    <p>Aprende sobre os componentes físicos de um computador.</p>
+                    <button class="botao-card" type="button" data-categoria="Hardware">Jogar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                </article>
+
+                <article class="card">
+                    <div class="icone-card laranja"><i class="fa-solid fa-code" aria-hidden="true"></i></div>
+                    <h3>Software</h3>
+                    <p>Descobre programas, sistemas operativos e aplicações.</p>
+                    <button class="botao-card" type="button" data-categoria="Software">Jogar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                </article>
+
+                <article class="card">
+                    <div class="icone-card vermelho"><i class="fa-solid fa-laptop" aria-hidden="true"></i></div>
+                    <h3>Hardware &amp; Software</h3>
+                    <p>Testa conhecimentos sobre os dois lados da tecnologia.</p>
+                    <button class="botao-card" type="button" data-categoria="Hardware & Software">Jogar <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></button>
+                </article>
+            </div>
+        </section>
+
+        <section class="secao" id="sobre" aria-labelledby="titulo-sobre">
+            <div class="cabecalho-secao">
+                <p class="eyebrow">Conhece o QuizLearn</p>
+                <h2 id="titulo-sobre">Sobre o QuizLearn</h2>
+            </div>
+
+            <div class="grade-cards grade-sobre">
+                <article class="card">
+                    <i class="fa-solid fa-lightbulb card-icone" aria-hidden="true"></i>
+                    <h3>Aprendizagem ativa</h3>
+                    <p>Uma plataforma educativa criada para transformar perguntas e respostas numa experiência interativa.</p>
+                </article>
+                <article class="card">
+                    <i class="fa-solid fa-bullseye card-icone" aria-hidden="true"></i>
+                    <h3>Objetivo claro</h3>
+                    <p>Ajudar estudantes e entusiastas a desenvolver conhecimentos de forma simples e dinâmica.</p>
+                </article>
+                <article class="card">
+                    <i class="fa-solid fa-flag-checkered card-icone" aria-hidden="true"></i>
+                    <h3>Evolução contínua</h3>
+                    <p>Cada pergunta é uma oportunidade para aprender, praticar e melhorar.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="secao" id="como-funciona" aria-labelledby="titulo-funciona">
+            <div class="cabecalho-secao">
+                <p class="eyebrow">Em três passos</p>
+                <h2 id="titulo-funciona">Como funciona?</h2>
+                <p>Começar é simples. Escolhe, responde e evolui.</p>
+            </div>
+
+            <div class="grade-cards passos">
+                <article class="card">
+                    <span class="numero-passo">01</span>
+                    <i class="fa-solid fa-shapes card-icone" aria-hidden="true"></i>
+                    <h3>Escolhe a categoria</h3>
+                    <p>Seleciona a área de conhecimento que desejas explorar.</p>
+                </article>
+                <article class="card">
+                    <span class="numero-passo">02</span>
+                    <i class="fa-solid fa-clipboard-question card-icone" aria-hidden="true"></i>
+                    <h3>Responde às perguntas</h3>
+                    <p>Lê com atenção e seleciona a resposta que consideras correta.</p>
+                </article>
+                <article class="card">
+                    <span class="numero-passo">03</span>
+                    <i class="fa-solid fa-brain card-icone" aria-hidden="true"></i>
+                    <h3>Aprende e evolui</h3>
+                    <p>Consulta os resultados, identifica erros e melhora.</p>
+                </article>
+            </div>
+        </section>
+
+        <section class="secao secao-beneficios" aria-labelledby="titulo-beneficios">
+            <div class="cabecalho-secao">
+                <p class="eyebrow">Mais do que um jogo</p>
+                <h2 id="titulo-beneficios">Porquê utilizar o QuizLearn?</h2>
+            </div>
+            <div class="lista-beneficios">
+                <div class="beneficio"><i class="fa-solid fa-check" aria-hidden="true"></i><span>Aprendizagem divertida e interativa</span></div>
+                <div class="beneficio"><i class="fa-solid fa-check" aria-hidden="true"></i><span>Desenvolvimento do raciocínio lógico</span></div>
+                <div class="beneficio"><i class="fa-solid fa-check" aria-hidden="true"></i><span>Conhecimentos tecnológicos mais sólidos</span></div>
+                <div class="beneficio"><i class="fa-solid fa-check" aria-hidden="true"></i><span>Desafios ao teu ritmo</span></div>
+            </div>
+        </section>
+
+        <section class="secao secao-desafio" aria-labelledby="titulo-desafio">
+            <div>
+                <p class="eyebrow">O próximo nível espera por ti</p>
+                <h2 id="titulo-desafio">Estás preparado para o desafio?</h2>
+                <p>Mostra o que sabes, supera os teus limites e torna-te um mestre do conhecimento.</p>
+            </div>
+            <a class="botao-principal" href="#jogar">Começar a jogar <i class="fa-solid fa-gamepad" aria-hidden="true"></i></a>
+        </section>
+
+        <section class="secao secao-contactos" id="contactos" aria-labelledby="titulo-contactos">
+            <div class="contacto-intro">
+                <p class="eyebrow">Estamos aqui para ajudar</p>
+                <h2 id="titulo-contactos">Contacta-nos</h2>
+                <p>Tens dúvidas, sugestões ou ideias para melhorar o QuizLearn? Gostaríamos de conhecer a tua opinião.</p>
+            </div>
+
+            <div class="contacto-dados">
+                <a href="mailto:jaimegabrielpaiva@gmail.com" class="linha-contacto">
+                    <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+                    <span><small>Email</small>quizlearn@email.com</span>
+                </a>
+
+                <a href="tel:+244949508318" class="linha-contacto">
+                    <i class="fa-solid fa-phone" aria-hidden="true"></i>
+                    <span><small>Telefone</small>949 508 318</span>
+                </a>
+                
+                <a href="https://wa.me/244949508318" class="linha-contacto whatsapp" target="_blank" rel="noopener noreferrer">
+                    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+                    <span><small>WhatsApp</small>Falar agora</span>
+                    <i class="fa-solid fa-arrow-right seta" aria-hidden="true"></i>
+                </a>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p><strong>QuizLearn</strong> — Aprende. Pratica. Evolui.</p>
+        <p>&copy; 2026 QuizLearn. Todos os direitos reservados.</p>
+    </footer>
+
+    <a class="voltar-topo" href="#inicio" aria-label="Voltar ao início">
+        <i class="fa-solid fa-arrow-up" aria-hidden="true"></i>
+    </a>
+
+    <div class="mensagem-sistema" id="mensagem-sistema" role="status" hidden></div>
+
+    <dialog class="painel-configuracao" id="painel-configuracao" aria-labelledby="titulo-configuracao">
+        <form id="formulario-configuracao">
+            <button class="botao-fechar" type="button" data-fechar aria-label="Fechar painel">
+                <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+            </button>
+            <p class="eyebrow">Configurar desafio</p>
+            <h2 id="titulo-configuracao">Preparar o jogo</h2>
+            <p>Categoria: <strong id="categoria-selecionada"></strong></p>
+
+            <label for="nome-jogador">Nome do jogador</label>
+            <input id="nome-jogador" name="nome" type="text" maxlength="24" required autocomplete="name">
+
+            <fieldset>
+                <legend>Nível de dificuldade</legend>
+                <label>
+                    <input type="radio" name="nivel" value="facil" required>
+                    <span><strong>Fácil</strong><small>30 segundos por pergunta</small></span>
+                </label>
+                <label>
+                    <input type="radio" name="nivel" value="medio" checked>
+                    <span><strong>Médio</strong><small>20 segundos por pergunta</small></span>
+                </label>
+                <label>
+                    <input type="radio" name="nivel" value="dificil">
+                    <span><strong>Difícil</strong><small>10 segundos por pergunta</small></span>
+                </label>
+            </fieldset>
+
+            <button class="botao-principal" type="submit">Iniciar jogo <i class="fa-solid fa-play" aria-hidden="true"></i></button>
+        </form>
+    </dialog>
+
+    <script src="script.js"></script>
+</body>
+</html>

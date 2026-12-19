@@ -1,0 +1,161 @@
+
+<!DOCTYPE html>
+<html lang="pt-AO">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    
+    <title>QuizLearn | Bloco de jogo</title>
+
+    <link rel="stylesheet" href="bloco-de-jogo.css">
+</head>
+ 
+<body>
+
+    <!-- CONTEÚDO PRINCIPAL -->
+    <main>
+ 
+        <div class="layout-jogo">
+
+            <!-- BLOCO PRINCIPAL DO JOGO -->
+            <section class="blocoDoGame">
+
+                <!-- CABEÇALHO -->
+                <header class="top-line">
+
+                    <!-- LOGÓTIPO -->
+                    <div class="quantico">
+
+                        <img
+                            src="imagens/quantico.png" 
+                            alt="Logótipo giratório do QuizLearn"
+                        >
+
+                    </div>
+
+                    <!-- NOME DA PLATAFORMA -->
+                    <div class="titulo">
+
+                        <h1>
+                            <span class="letra-destaque">𝑸</span>𝒖𝒊𝒛<span class="letra-destaque">𝑳</span>𝒆𝒂𝒓𝒏
+                        </h1>
+
+                    </div>
+
+                    <div>
+                        <button class="btn-sair" id="sair-jogo" type="button">
+                            Sair do jogo <i class="fa-solid fa-arrow-up"></i>
+                        </button>
+                    </div>
+
+                </header>
+
+
+                <!-- CABEÇALHO DA PERGUNTA -->
+                <section class="cabecalho-pergunta">
+
+                    <!-- PERGUNTA -->
+                    <div class="pergunta">
+
+                        <h2 id="pergunta"></h2>
+
+                    </div>
+
+                    <!-- PONTUAÇÃO -->
+                    <aside class="pontuacao" aria-label="Pontuação atual">
+
+                        <h3 id="tempo">
+                            ⏱12s
+                        </h3>
+
+                        <h3>
+                            ⨝<span id="pontos">0</span>Pts
+                        </h3>
+
+                    </aside>
+
+                </section>
+
+                <div>
+                    <p id="numero-pergunta"></p>
+                    <meter id="progresso" min="0" max="10" value="0" aria-label="Progresso do quiz"></meter>
+                </div>
+
+                <!-- ÁREA DAS RESPOSTAS -->
+                <section class="btns" aria-label="Alternativas de resposta">
+
+                    <h2 class="sr-only">
+                        Escolha uma alternativa
+                    </h2>
+
+                    <!-- ALTERNATIVA A -->
+                    <button class="botoes" type="button">
+                        <span class="letras">A</span>
+                        <span class="texto-opcao"></span>
+                    </button>
+
+
+                    <!-- ALTERNATIVA B -->
+                    <button class="botoes" type="button">
+                        <span class="letras">B</span>
+                        <span class="texto-opcao"></span>
+                    </button>
+
+
+                    <!-- ALTERNATIVA C -->
+                    <button class="botoes" type="button">
+                        <span class="letras">C</span>
+                        <span class="texto-opcao"></span>
+                    </button>
+
+
+                    <!-- ALTERNATIVA D --> 
+                    <button class="botoes" type="button">
+                        <span class="letras">D</span>
+                        <span class="texto-opcao"></span>
+                    </button>
+
+
+                </section>
+
+                <div>
+                    <button class="btn-proxima-pergunta">Próxima pergunta <i class="fa-solid fa-arrow-right"></i></button>
+                </div>
+
+            </section>
+
+            <!-- RESULTADO DA RESPOSTA -->
+            <aside class="resultado" aria-live="polite">
+                <div id="feedback-resposta">
+                    <h2>Resposta e explicação</h2>
+                    <p id="resposta">Escolhe uma alternativa para veres o resultado.</p>
+                    <p id="justificativa">A explicação da resposta aparecerá aqui.</p>
+                </div>
+                <section class="painel-desempenho" id="painel-desempenho" hidden>
+                    <h2>Desempenho do jogador</h2>
+                    <p id="mensagem-desempenho"></p>
+                    <p>Acertos: <strong id="total-acertos">0 de 10</strong></p>
+                    <p>Pontuação: <strong id="pontuacao-final">0</strong> pontos</p>
+                    <p>Aproveitamento: <strong id="aproveitamento">0%</strong></p>
+                    <div class="acoes-desempenho">
+                        <button class="botao-repetir" id="repetir-jogo" type="button">Repetir o jogo</button>
+                        <button class="botao-terminar" id="terminar-jogo" type="button">Terminar</button>
+                    </div>
+                </section>
+            </aside>
+
+        </div>
+    </main>
+
+    <div class="mensagem-cancelamento" id="mensagem-cancelamento" role="status" hidden>
+        Jogo cancelado
+    </div>
+
+
+    <!-- JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
